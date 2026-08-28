@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101018" />
+  <title>강화의 서</title>
+  <style>
+    :root { --ink:#f7f2e8; --muted:#b8b0a5; --panel:#211d27; --panel2:#2b2533; --gold:#ffd36a; --red:#ff6e6e; --line:rgba(255,255,255,.12); }
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#403153 0,#17131d 48%,#0d0c11 100%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+    .app{max-width:470px;margin:0 auto;padding:18px 15px 34px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 18px}.brand small{display:block;color:var(--gold);letter-spacing:.18em;font-weight:800;font-size:11px}.brand h1{margin:2px 0 0;font-size:29px;letter-spacing:-.08em}.gold{background:rgba(255,211,106,.14);border:1px solid rgba(255,211,106,.35);color:var(--gold);border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800}
+    .weapon{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#3c3349,#211d28 70%);border:1px solid var(--line);border-radius:24px;padding:23px 18px 18px;box-shadow:0 18px 36px rgba(0,0,0,.23)}.weapon:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,106,.18),transparent 64%);left:50%;top:-90px;transform:translateX(-50%)}.icon{position:relative;font-size:58px;filter:drop-shadow(0 8px 12px #0008)}.level{position:relative;margin:8px 0 3px;color:var(--gold);font-size:35px;font-weight:950;letter-spacing:-.06em}.weapon-name{position:relative;font-size:20px;font-weight:800}.max{color:#b6f1d0;font-size:12px;font-weight:800;margin-top:5px;min-height:18px}
+    .next{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px 15px;display:grid;grid-template-columns:1fr auto;gap:8px}.next b{font-size:16px}.next span{font-size:12px;color:var(--muted)}.chance{align-self:center;text-align:right;color:var(--gold);font-weight:900;font-size:19px}.cost{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;font-size:13px;color:var(--muted)}.cost strong{color:var(--ink)}
+    button{border:0;font:inherit;font-weight:850;cursor:pointer;transition:transform .15s,filter .15s}button:active{transform:scale(.98)}.primary{width:100%;margin-top:12px;padding:16px;border-radius:15px;background:linear-gradient(135deg,#f4c65a,#d8913c);color:#251707;font-size:16px;box-shadow:0 8px 20px #0004}.primary:disabled{filter:grayscale(1);opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.secondary{padding:14px 8px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13px}.secondary strong{color:var(--gold);font-size:17px;margin-right:4px}
+    .card{margin-top:13px;background:rgba(30,26,36,.86);border:1px solid var(--line);border-radius:18px;padding:16px}.card h2{font-size:15px;margin:0 0 11px}.notice{font-size:13px;line-height:1.65;color:var(--muted)}.notice b{color:var(--ink)}.history{list-style:none;padding:0;margin:0;display:grid;gap:8px}.history li{font-size:12px;background:#17141c;border-radius:10px;padding:10px;color:#c9c0b7}.history .success{border-left:3px solid #7ee2a8}.history .fail{border-left:3px solid var(--red)}.empty{color:var(--muted);font-size:13px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:23px;transform:translate(-50%,130%);width:min(438px,calc(100% - 28px));background:#f8f3e8;color:#21180e;padding:14px 16px;border-radius:15px;font-size:13px;font-weight:750;line-height:1.45;box-shadow:0 12px 36px #0008;transition:transform .3s;z-index:5}.toast.show{transform:translate(-50%,0)}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:end center;padding:14px;z-index:4}.sheet{width:min(470px,100%);max-height:82vh;overflow:auto;background:#28222f;border:1px solid var(--line);border-radius:23px 23px 17px 17px;padding:20px}.sheet h2{margin:0 0 12px}.sheet p,.sheet li{color:#d0c7bd;font-size:13px;line-height:1.65}.sheet ul{padding-left:19px}.close{width:100%;padding:14px;border-radius:13px;background:#eee6d7;color:#2a2016;margin-top:8px}.danger{color:#ff9b9b}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top"><div class="brand"><small>THE BOOK OF</small><h1>강화의 서</h1></div><div class="gold">💰 <span id="gold">0</span> G</div></header>
+    <section class="weapon"><div class="icon" id="icon">⚔️</div><div class="level" id="level">+0</div><div class="weapon-name" id="weaponName">낡은 훈련검</div><div class="max" id="maxLabel"></div></section>
+    <section class="next" id="next"><div><span>다음 강화</span><br><b id="nextLevel">+1 강화</b></div><div class="chance" id="chance">80%</div><div class="cost"><span>필요 골드</span><strong id="cost">100 G</strong></div></section>
+    <button class="primary" id="enhance">✨ 강화 시도</button>
+    <div class="grid"><button class="secondary" id="attendance"><strong>🎁</strong> 출석 선물</button><button class="secondary" id="records"><strong>📜</strong> 강화 기록</button></div>
+    <section class="card"><h2>오늘의 안내</h2><div class="notice" id="attendanceText">출석 선물로 매일 <b>10,000G</b>를 받을 수 있습니다.</div></section>
+    <section class="card"><h2>강화 규칙</h2><div class="notice">강화에 실패하면 무기가 <b class="danger">파괴</b>됩니다. 새 무기가 +0 상태로 지급되며, 보유 골드는 유지됩니다. 최대 강화 단계는 <b>+20</b>입니다.</div></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="modal hidden" id="modal"><div class="sheet"><h2>📜 강화 기록</h2><ul class="history" id="history"></ul><button class="close" id="close">닫기</button></div></div>
+  <script>
+    const weapons=[['⚔️','낡은 훈련검'],['🗡️','초승달 단검'],['🔥','푸른 불꽃검'],['🔨','붉은 철퇴'],['🔱','새벽의 창'],['🏹','검은 나무활'],['🪄','서리 지팡이'],['🪓','태양의 도끼'],['🛡️','은빛 방패'],['🪢','그림자 채찍'],['⚡','폭풍의 창'],['✨','별빛 단검'],['🌋','용암 해머'],['🌙','달빛 검'],['🦁','사자의 대검'],['☠️','뼈의 낫'],['🌩️','번개 활'],['🔮','심연의 봉'],['👑','황금 기사검'],['🐉','드래곤 슬레이어']];
+    const chances=[80,80,80,80,80,50,50,50,30,30,25,22,19,16,13,10,8,6,4,2];
+    const key='enhancement-book-v1'; let state=load();
+    function randomWeapon(){return weapons[Math.floor(Math.random()*weapons.length)]}
+    function load(){try{const data=JSON.parse(localStorage.getItem(key));if(data)return data}catch(e){} const w=randomWeapon();return{gold:0,level:0,weapon:w,history:[],lastAttendance:null}}
+    function save(){localStorage.setItem(key,JSON.stringify(state))}
+    function comma(n){return n.toLocaleString('ko-KR')}
+    function cost(){return Math.ceil(100*Math.pow(1.5,state.level))}
+    function today(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})}
+    function show(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
+    function addHistory(text,type){state.history.unshift({text,type,time:new Date().toLocaleString('ko-KR',{hour:'2-digit',minute:'2-digit'})});state.history=state.history.slice(0,20)}
+    function render(){document.querySelector('#gold').textContent=comma(state.gold);document.querySelector('#icon').textContent=state.weapon[0];document.querySelector('#weaponName').textContent=state.weapon[1];document.querySelector('#level').textContent='+'+state.level;const isMax=state.level>=20;document.querySelector('#maxLabel').textContent=isMax?'최대 강화 달성!':'';document.querySelector('#next').classList.toggle('hidden',isMax);const btn=document.querySelector('#enhance');btn.disabled=isMax;btn.textContent=isMax?'🏆 최대 강화 달성':'✨ 강화 시도'; if(!isMax){document.querySelector('#nextLevel').textContent='+'+(state.level+1)+' 강화';document.querySelector('#chance').textContent=chances[state.level]+'%';document.querySelector('#cost').textContent=comma(cost())+' G'}const claimed=state.lastAttendance===today();document.querySelector('#attendance').disabled=claimed;document.querySelector('#attendance').style.opacity=claimed?.5:1;document.querySelector('#attendanceText').innerHTML=claimed?'오늘 출석 선물을 받았습니다. 내일 다시 찾아와 주세요!':'출석 선물로 매일 <b>10,000G</b>를 받을 수 있습니다.';save()}
+    document.querySelector('#attendance').onclick=()=>{if(state.lastAttendance===today())return;state.gold+=10000;state.lastAttendance=today();addHistory('출석 선물 10,000G 획득','success');render();show('🎁 출석 선물 10,000G를 받았습니다!')}
+    document.querySelector('#enhance').onclick=()=>{if(state.level>=20)return;const needed=cost();if(state.gold<needed){show('골드가 부족합니다. 출석 선물을 받아 보세요.');return}const before=state.level;const name=state.weapon[1];state.gold-=needed;if(Math.random()*100<chances[before]){state.level++;addHistory(name+' +'+before+' → +'+state.level+' 강화 성공!','success');render();show('✨ 강화 성공! '+name+'이(가) +'+state.level+'이 되었습니다.')}else{const w=randomWeapon();state.level=0;state.weapon=w;addHistory(name+' +'+before+' 강화 실패 · 무기 파괴','fail');render();show('💥 강화 실패! '+name+'이(가) 파괴되었습니다. 새 무기 '+w[1]+' +0을 받았습니다.') }}
+    document.querySelector('#records').onclick=()=>{const list=document.querySelector('#history');list.innerHTML=state.history.length?state.history.map(x=>'<li class="'+x.type+'">'+x.text+' <span style="float:right;color:#8f8791">'+x.time+'</span></li>').join(''):'<li class="empty">아직 강화 기록이 없습니다.</li>';document.querySelector('#modal').classList.remove('hidden')};document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.add('hidden');document.querySelector('#modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.add('hidden')};render();
+  </script>
+</body>
+</html>
